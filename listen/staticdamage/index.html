@@ -17,10 +17,10 @@
   body { background:var(--bg); color:var(--fg); font:16px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
          display:flex; justify-content:center; padding:24px 16px; overflow-x:hidden; }
   .bg { position:fixed; inset:-40px; background:url(art.jpg) center/cover; filter:blur(40px) brightness(.45); z-index:-1; }
-  video.bgv { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(.4); z-index:-1; opacity:0; transition:opacity .6s; pointer-events:none; }
+  video.bgv { position:fixed; left:0; top:-140px; width:100%; height:calc(100% + 280px); object-fit:cover; filter:brightness(.4); z-index:-1; opacity:0; transition:opacity .6s; pointer-events:none; }
   video.bgv.on { opacity:1; }
   main { width:100%; max-width:360px; text-align:center; margin:auto; }
-  img { width:auto; max-width:100%; max-height:42vh; margin:0 auto; height:auto; aspect-ratio:1; object-fit:cover; border-radius:6px; box-shadow:0 20px 60px rgba(0,0,0,.5); display:block; }
+  img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:6px; box-shadow:0 20px 60px rgba(0,0,0,.5); display:block; }
   h1 { font-size:22px; font-weight:700; margin-top:20px; letter-spacing:-.01em; }
   p.artist { color:var(--muted); margin-top:2px; text-wrap:balance; }
   a.play { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:24px; padding:16px; border-radius:999px;
@@ -35,6 +35,7 @@
   a.store.sc { display:flex; align-items:center; justify-content:center; gap:10px; background:#ff5500; border-color:#ff5500; color:#fff; font-weight:700; }
   a.store.sc:active { background:#e04b00; }
   a.store.sc svg { width:26px; height:26px; flex:none; }
+  h1, p.artist, p.out { text-align:left; }
   p.out { margin-top:22px; font-size:15px; font-weight:600; letter-spacing:.14em; text-transform:lowercase; }
   a.play.second { background:none; border:1px solid rgba(244,246,248,.28); color:var(--fg); font-size:15px; font-weight:600; padding:13px; margin-top:12px; }
   /* Follow buttons: the + sits in the same spot on every button and the name is centred, so different name lengths still line up. */
@@ -74,19 +75,6 @@
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z"/></svg>
         pre-save
       </a>
-      <a id="follow" class="play" href="#">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg>
-        Follow Brothel
-      </a>
-      <a id="follow2" class="play second" href="#">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg>
-        Follow Sidewalks and Skeletons
-      </a>
-      <a id="follow3" class="play second" href="#">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg>
-        Follow Northside Hollow
-      </a>
-      <p class="hint">Follow on Spotify so you don't miss it.</p>
     </div>
 
     <div id="post" hidden>
@@ -144,13 +132,9 @@
     if (new Date() < RELEASE) {
       // Before release: no go.js here, it would auto-open a track that is not live yet.
       $('pre').hidden = false;
-      link(['follow'], 'artist/' + cfg.artist, function () { ev('SpotifyFollow', { state: 'prerelease', artist: 'brothel' }); });
-      link(['follow2'], 'artist/' + cfg.artist2, function () { ev('SpotifyFollow', { state: 'prerelease', artist: 'sidewalksandskeletons' }); });
-      link(['follow3'], 'artist/' + cfg.artist3, function () { ev('SpotifyFollow', { state: 'prerelease', artist: 'northsidehollow' }); });
       if (cfg.presave) {
-        // Pre-save is the main button; Follow drops to the outlined style under it.
         var ps = $('presave'), psSent = false;
-        ps.href = cfg.presave; ps.hidden = false; $('follow').classList.add('second');
+        ps.href = cfg.presave; ps.hidden = false;
         var iosInstagram = /iPhone|iPad|iPod/i.test(navigator.userAgent || '') && /Instagram/i.test(navigator.userAgent || '');
         ps.addEventListener('click', function (e) {
           if (!psSent) { psSent = true; ev('PresaveClick', {}); }
