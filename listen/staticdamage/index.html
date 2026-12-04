@@ -7,20 +7,20 @@
 <meta name="description" content="static damage. by Brothel, Sidewalks and Skeletons and Northside Hollow.">
 <meta property="og:title" content="static damage. · Brothel, Sidewalks and Skeletons, Northside Hollow">
 <meta property="og:description" content="Brothel, Sidewalks and Skeletons, Northside Hollow · 477 Records">
-<meta property="og:image" content="https://www.477records.com/listen/staticdamage/art.jpg">
+<meta property="og:image" content="https://477records.github.io/listen/staticdamage/art.jpg">
 <meta property="og:type" content="music.song">
 <meta name="theme-color" content="#060606">
 <style>
   :root { --bg:#060606; --fg:#f4f6f8; --muted:#9fb0c2; --accent:#1ed760; }
   * { box-sizing:border-box; margin:0; }
-  html, body { height:100%; }
+  html { height:100%; } body { min-height:100%; }
   body { background:var(--bg); color:var(--fg); font:16px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-         display:flex; align-items:center; justify-content:center; padding:24px 16px; overflow-x:hidden; }
+         display:flex; justify-content:center; padding:24px 16px; overflow-x:hidden; }
   .bg { position:fixed; inset:-40px; background:url(art.jpg) center/cover; filter:blur(40px) brightness(.45); z-index:-1; }
   video.bgv { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(.4); z-index:-1; opacity:0; transition:opacity .6s; pointer-events:none; }
   video.bgv.on { opacity:1; }
-  main { width:100%; max-width:360px; text-align:center; }
-  img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:6px; box-shadow:0 20px 60px rgba(0,0,0,.5); display:block; }
+  main { width:100%; max-width:360px; text-align:center; margin:auto; }
+  img { width:auto; max-width:100%; max-height:42vh; margin:0 auto; height:auto; aspect-ratio:1; object-fit:cover; border-radius:6px; box-shadow:0 20px 60px rgba(0,0,0,.5); display:block; }
   h1 { font-size:22px; font-weight:700; margin-top:20px; letter-spacing:-.01em; }
   p.artist { color:var(--muted); margin-top:2px; }
   a.play { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:24px; padding:16px; border-radius:999px;
@@ -38,6 +38,9 @@
   p.out { margin-top:22px; font-size:15px; font-weight:600; letter-spacing:.14em; text-transform:lowercase; }
   a.play.second { background:none; border:1px solid rgba(244,246,248,.28); color:var(--fg); font-size:15px; font-weight:600; padding:13px; margin-top:12px; }
   a.play.second svg { width:18px; height:18px; }
+  /* Centre when the page fits; when it is taller than the screen start at the top so the cover is not cut off. */
+  body { height:auto; min-height:100%; align-items:flex-start; }
+  main { margin:auto; }
   [hidden] { display:none !important; }
   p.legal { margin-top:28px; font-size:11px; color:var(--muted); opacity:.7; }
   p.legal a { color:inherit; }
@@ -58,7 +61,7 @@
   <!-- Background video. Stays hidden until it actually plays, so the blurred cover shows when autoplay is blocked. -->
   <video class="bgv" src="bg.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" onplaying="this.classList.add('on')"></video>
   <main>
-    <a id="art" href="#"><img src="art.jpg" alt="static damage. cover art" width="720" height="720"></a>
+    <a id="art"><img src="art.jpg" alt="static damage. cover art" width="720" height="720"></a>
     <h1>static damage.</h1>
     <p class="artist">Brothel, Sidewalks and Skeletons, Northside Hollow</p>
 
@@ -99,6 +102,15 @@
   </main>
   <script>
   (function () {
+    // Phones in Low Power Mode and some in-app browsers refuse to autoplay: try again on load, on the
+    // first touch, and when the page comes back to the front.
+    var v = document.querySelector('video.bgv');
+    function kick() { if (v && v.paused) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+    kick();
+    ['touchend', 'click', 'visibilitychange', 'pageshow'].forEach(function (e) { document.addEventListener(e, kick, { passive: true }); });
+    window.addEventListener('pageshow', kick);
+  })();
+  (function () {
     // Flips at the visitor's own midnight on release day (stores release at local midnight).
     var RELEASE = new Date(2026, 11, 11);   // months count from 0: 11 = December
     var cfg = document.body.dataset;
@@ -129,7 +141,7 @@
     if (new Date() < RELEASE) {
       // Before release: no go.js here, it would auto-open a track that is not live yet.
       $('pre').hidden = false;
-      link(['follow', 'art'], 'artist/' + cfg.artist, function () { ev('SpotifyFollow', { state: 'prerelease', artist: 'brothel' }); });
+      link(['follow'], 'artist/' + cfg.artist, function () { ev('SpotifyFollow', { state: 'prerelease', artist: 'brothel' }); });
       link(['follow2'], 'artist/' + cfg.artist2, function () { ev('SpotifyFollow', { state: 'prerelease', artist: 'sidewalksandskeletons' }); });
       link(['follow3'], 'artist/' + cfg.artist3, function () { ev('SpotifyFollow', { state: 'prerelease', artist: 'northsidehollow' }); });
       if (cfg.presave) {
