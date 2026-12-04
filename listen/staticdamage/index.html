@@ -37,7 +37,10 @@
   a.store.sc svg { width:26px; height:26px; flex:none; }
   p.out { margin-top:22px; font-size:15px; font-weight:600; letter-spacing:.14em; text-transform:lowercase; }
   a.play.second { background:none; border:1px solid rgba(244,246,248,.28); color:var(--fg); font-size:15px; font-weight:600; padding:13px; margin-top:12px; }
-  a.play.second svg { width:18px; height:18px; }
+  /* Follow buttons: the + sits in the same spot on every button and the name is centred, so different name lengths still line up. */
+  a.play.second { position:relative; padding:13px 40px; }
+  a.play.second svg { width:18px; height:18px; position:absolute; left:18px; top:50%; transform:translateY(-50%); }
+  @media (max-width:350px) { a.play.second { font-size:13.5px; padding:13px 36px; } a.play.second svg { left:14px; } }
   /* Centre when the page fits; when it is taller than the screen start at the top so the cover is not cut off. */
   body { height:auto; min-height:100%; align-items:flex-start; }
   main { margin:auto; }
