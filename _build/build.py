@@ -147,7 +147,7 @@ def page(name, title, desc, body, current="", image="assets/og.jpg", ld=None, in
   </nav>
   <div class="menu-foot">
     <a href="mailto:gd@477records.com">gd@477records.com</a>
-    <img src="assets/wordmark.svg?v=2" width="3790" height="1870" alt="">
+    <img src="assets/wordmark.svg?v=3" width="3790" height="1870" alt="">
   </div>
 </div>
 <script>
@@ -219,7 +219,7 @@ page("index.html", "477 Records | Independent record label, New York",
   <section class="hero pad">
     <figure class="lockup">
       <img class="tape" src="assets/strip.webp" width="1428" height="346" alt="">
-      <img class="mark" src="assets/wordmark.svg?v=2" width="3790" height="1870" alt="477 Records">
+      <img class="mark" src="assets/wordmark.svg?v=3" width="3790" height="1870" alt="477 Records">
     </figure>
     <div class="pitch">
       <h1>477 Records is a New York&#8209;based independent record label.</h1>
